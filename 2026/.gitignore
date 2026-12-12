@@ -1,0 +1,9 @@
+.session
+node_modules/
+target/
+.venv/
+__pycache__/
+
+# Puzzle text and inputs are Eric Wastl's - AoC asks that they are not republished
+*/input.txt
+*/puzzle.md

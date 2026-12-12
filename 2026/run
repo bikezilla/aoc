@@ -1,0 +1,23 @@
+#!/usr/bin/env zsh
+#
+# Runs a solution in any of the languages.
+#
+#   ./run 05/solution.rb        # against the example embedded in the file
+#   ./run 05/solution.rs -i     # against the day's input.txt
+#   ../run solution.py -i       # works from inside the day directory too
+
+FILE=${1:A}
+[[ -f $FILE ]] || { echo "usage: run <solution file> [-i]" >&2; exit 1 }
+
+DAY_DIR=${FILE:h}
+[[ $2 == -i ]] && exec < $DAY_DIR/input.txt
+
+cd ${0:A:h}
+
+case ${FILE:e} in
+  rb)    exec ruby $FILE ;;
+  js|ts) exec node $FILE ;;
+  py)    exec uv run --quiet $FILE ;;
+  rs)    exec cargo run --quiet --release --bin day${DAY_DIR:t} ;;
+  *)     echo "Don't know how to run .${FILE:e} files" >&2; exit 1 ;;
+esac

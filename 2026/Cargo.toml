@@ -1,0 +1,10 @@
+[package]
+name = "aoc2026"
+version = "0.1.0"
+edition = "2024"
+autobins = false
+
+[dependencies]
+
+# One binary per day - play.sh appends these.
+# Run with `./run 05/solution.rs` or `cargo run -q --bin day05`.
