@@ -1,4 +1,5 @@
 .session
+.contact
 node_modules/
 target/
 .venv/

@@ -10,9 +10,11 @@
 
 YEAR=2026
 ROOT=${0:A:h}
-AGENT="aoc-play.sh (personal puzzle setup script)"
-
 cd $ROOT
+
+# adventofcode.com asks scripts to say who runs them - .contact is not in the repo
+AGENT="aoc-play.sh"
+[[ -s .contact ]] && AGENT="$AGENT ($(<.contact))"
 
 DAY=$1
 if [[ -z $DAY ]]
